@@ -1,44 +1,59 @@
-# 🐍 Portfólio Python — Heitor Santos Vicente
+# Portfólio Python — Heitor Vicente
 
-Portfólio de projetos em Python desenvolvidos para praticar e demonstrar competências técnicas em ciência de dados: web scraping, processamento de linguagem natural, machine learning e manipulação de dados.
+Portfólio de projetos de ciência de dados com foco em coleta de dados, NLP e machine learning. A versão atual prioriza separação de responsabilidades, execução reproduzível, caminhos relativos e artefatos versionáveis.
 
-Cada projeto está isolado em sua própria pasta, contendo script(s), dados de entrada, resultados gerados e um README próprio explicando objetivo, funcionamento e instruções de execução.
+## Arquitetura
 
-## 📌 Índice
+```text
+projects/{webscraping-kabum,analise-sentimento,spotify-churn}/
+├── data/       # dados de entrada
+├── results/    # saídas derivadas
+└── src/<pacote>/
+tests/          # testes unitários
+pyproject.toml  # configuração e dependências
+```
 
-- [Projetos](#-projetos)
-- [Instalação](#️-instalação)
-- [Sobre mim](#-sobre-mim)
-- [Licença](#-licença)
+Cada projeto possui um pacote Python próprio, CLI com `argparse` e README específico.
 
-## 📁 Projetos
-
-### 01 — Web Scraping Kabum
-**Objetivo:** praticar coleta automatizada de dados (web scraping) em um site de e-commerce real e transformar os dados brutos coletados em estatísticas utilizáveis.
-**O que faz:** navega até a listagem de placas de vídeo da Kabum em modo headless via Selenium, extrai nome e preço de cada produto, salva em CSV e depois limpa/analisa esses preços (remoção de símbolos monetários, conversão para número, estatísticas e gráficos).
-
-### 02 — Análise de Sentimento
-**Objetivo:** aplicar processamento de linguagem natural (NLP) para classificar automaticamente o sentimento de um texto e manter um histórico auditável das análises feitas.
-**O que faz:** roda um analisador interativo no terminal usando o léxico VADER (NLTK); o usuário digita textos livremente e o script classifica cada um como Positivo, Negativo ou Neutro, registrando tudo em um relatório `.txt` com data e hora.
-
-### 03 — Classificação Spotify Churn
-**Objetivo:** construir um pipeline completo de Machine Learning supervisionado — do pré-processamento à avaliação — para resolver um problema real de negócio: prever quais usuários têm maior chance de cancelar a assinatura.
-**O que faz:** pré-processa dados de comportamento de uso (codificação de categorias, padronização de escalas), treina e compara diferentes classificadores (Random Forest, Gradient Boosting, Regressão Logística) com `GridSearchCV`, avalia com múltiplas métricas e salva o melhor modelo.
-
-
-## ⚙️ Instalação
+## Instalação
 
 ```bash
 git clone https://github.com/SanH3x/PortifolioPython.git
 cd PortifolioPython
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-Cada pasta de projeto tem seu próprio README com instruções específicas de execução.
+Defina os pacotes locais no `PYTHONPATH` a partir da raiz:
+
+```bash
+export PYTHONPATH="$PWD/projects/webscraping-kabum/src:$PWD/projects/analise-sentimento/src:$PWD/projects/spotify-churn/src"
+```
+
+No Windows PowerShell, use `$env:PYTHONPATH = "$PWD/projects/webscraping-kabum/src;$PWD/projects/analise-sentimento/src;$PWD/projects/spotify-churn/src"`.
+
+## Execução
+
+Consulte o README de cada projeto. Exemplos:
+
+```bash
+python -m webscraping_kabum.report projects/webscraping-kabum/data/precos_kabum.csv
+python -m analise_sentimento.cli --output projects/analise-sentimento/results/minha_execucao.txt
+python -m spotify_churn.pipeline --input projects/spotify-churn/data/spotify_churn_dataset.csv --output-dir projects/spotify-churn/results
+```
+
+## Qualidade
+
+```bash
+pytest
+ruff check .
+python -m compileall projects tests
+```
+
+Os caminhos absolutos do computador original, `sleep` fixo, `except` genérico e execução automática ao importar foram removidos. O pipeline de churn agora gera métricas JSON, relatório, matriz de confusão e modelo serializado.
 
 ## 🙋 Sobre mim
 
-Sou Heitor Santos Vicente, cientista de dados iniciante, desenvolvendo este portfólio para praticar programação e as competências técnicas necessárias na área de dados.
+Sou Heitor Vicente, cientista de dados em formação, desenvolvendo este portfólio para praticar programação e competências técnicas na área de dados.
 
 ## 📄 Licença
 

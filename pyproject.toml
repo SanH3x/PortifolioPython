@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "portfolio-python"
+version = "2.0.0"
+description = "Portfólio de projetos de ciência de dados em Python"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "scikit-learn>=1.2",
+    "matplotlib>=3.7",
+    "nltk>=3.8",
+    "selenium>=4.10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "ruff>=0.5"]
+
+[tool.setuptools.packages.find]
+where = ["projects/*/src"]
+
+[tool.pytest.ini_options]
+pythonpath = [
+    "projects/webscraping-kabum/src",
+    "projects/analise-sentimento/src",
+    "projects/spotify-churn/src",
+]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
