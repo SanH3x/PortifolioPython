@@ -53,7 +53,7 @@ Os caminhos absolutos do computador original, `sleep` fixo, `except` genérico e
 
 ## 🙋 Sobre mim
 
-Sou Heitor Vicente, cientista de dados em formação, desenvolvendo este portfólio para praticar programação e competências técnicas na área de dados.
+Sou Heitor Vicente, cientista de dados em continua capacitação e aprendizado, desenvolvendo este portfólio para praticar programação e competências técnicas na área de dados.
 
 ## 📄 Licença
 
